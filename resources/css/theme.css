@@ -1,0 +1,124 @@
+/*
+ * Tema GesNova Salud para Filament.
+ *
+ * Este archivo es CSS fuente de Tailwind: no se compila en el paquete.
+ * El proyecto lo importa desde su propio tema, después del tema de Filament:
+ *
+ *   @import '../../../../vendor/filament/filament/resources/css/theme.css';
+ *   @import '../../../../vendor/gesnovasalud/filament-theme/resources/css/theme.css';
+ */
+
+/*
+ * Densidad compacta en desktop: se mantiene el tamaño del texto y se
+ * reduce el espaciado (filas de tabla, cabeceras, tarjetas, sidebar y títulos).
+ */
+@media (min-width: 1024px) {
+
+    /* Tablas */
+    .fi-ta-text:not(.fi-inline) {
+        @apply py-2.5;
+    }
+
+    .fi-ta-table>tbody>tr>.fi-ta-selection-cell,
+    .fi-ta-table>tbody>tr>.fi-ta-actions-cell {
+        @apply py-2.5;
+    }
+
+    .fi-ta-header-cell {
+        @apply py-2.5;
+    }
+
+    /* Título de página y espaciado general */
+    .fi-header-heading {
+        @apply text-2xl;
+    }
+
+    .fi-page-header-main-ctn {
+        @apply gap-y-5 py-5;
+    }
+
+    /* Tarjetas de estadísticas */
+    .fi-wi-stats-overview-stat {
+        @apply p-4;
+    }
+
+    /* Sidebar */
+    .fi-sidebar-nav {
+        @apply py-5;
+    }
+
+    .fi-sidebar-nav-groups {
+        @apply gap-y-5;
+    }
+
+    .fi-sidebar-item-btn,
+    .fi-sidebar-group-btn {
+        @apply py-1.5;
+    }
+}
+
+/*
+ * Sidebar con paleta propia por modo.
+ * Mismo azul GesNova con texto blanco en modo claro y oscuro.
+ * Cada proyecto puede sobrescribir estas variables en su propio tema.
+ */
+:root {
+    --gesnova-sidebar-bg: #004886;
+    --gesnova-sidebar-fg: rgb(255 255 255 / 0.9);
+    --gesnova-sidebar-fg-muted: rgb(255 255 255 / 0.6);
+    --gesnova-sidebar-hover: rgb(255 255 255 / 0.08);
+    --gesnova-sidebar-active-bg: rgb(255 255 255 / 0.14);
+    --gesnova-sidebar-active-fg: #fff;
+    --gesnova-sidebar-border: rgb(255 255 255 / 0.12);
+}
+
+/* Modo oscuro: azul más profundo para que el menú no destaque tanto */
+.dark {
+    --gesnova-sidebar-bg: #002441;
+}
+
+.fi-sidebar {
+    background-color: var(--gesnova-sidebar-bg);
+    color: var(--gesnova-sidebar-fg);
+}
+
+.fi-sidebar-header,
+.fi-sidebar-footer {
+    border-color: var(--gesnova-sidebar-border);
+}
+
+.fi-sidebar-header {
+    border-bottom: 1px solid var(--gesnova-sidebar-border);
+}
+
+.fi-sidebar-item-label,
+.fi-sidebar-item-btn .fi-icon,
+.fi-sidebar .fi-user-menu-trigger {
+    color: var(--gesnova-sidebar-fg);
+}
+
+.fi-sidebar-group-label,
+.fi-sidebar-group-btn .fi-icon {
+    color: var(--gesnova-sidebar-fg-muted);
+}
+
+.fi-sidebar-item-btn:hover,
+.fi-sidebar-group-btn:hover,
+.fi-sidebar .fi-user-menu-trigger:hover {
+    background-color: var(--gesnova-sidebar-hover);
+}
+
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn {
+    background-color: var(--gesnova-sidebar-active-bg);
+}
+
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn .fi-icon {
+    color: var(--gesnova-sidebar-active-fg);
+}
+
+/* Usuario logueado: siempre blanco en ambos modos */
+.fi-sidebar .fi-user-menu-trigger .fi-user-menu-trigger-text,
+.fi-sidebar .fi-user-menu-trigger .fi-icon {
+    color: #fff;
+}
