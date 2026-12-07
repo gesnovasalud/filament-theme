@@ -108,6 +108,17 @@
     background-color: var(--gesnova-sidebar-hover);
 }
 
+/* Botón de notificaciones en el sidebar (paneles sin topbar) */
+.fi-sidebar-database-notifications-btn > .fi-sidebar-database-notifications-btn-label,
+.fi-sidebar-database-notifications-btn > .fi-icon {
+    color: var(--gesnova-sidebar-fg);
+}
+
+.fi-sidebar-database-notifications-btn:hover,
+.fi-sidebar-database-notifications-btn:focus-visible {
+    background-color: var(--gesnova-sidebar-hover);
+}
+
 .fi-sidebar-item.fi-active>.fi-sidebar-item-btn {
     background-color: var(--gesnova-sidebar-active-bg);
 }
