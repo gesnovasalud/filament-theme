@@ -111,7 +111,7 @@
 
         &:not(.fi-modal-window-has-icon) .fi-modal-content,
         & .fi-modal-footer {
-            @apply px-4 !;
+            padding-inline: calc(var(--spacing) * 4) !important;
         }
 
         & .fi-modal-footer {
