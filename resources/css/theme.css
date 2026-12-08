@@ -10,31 +10,352 @@
 
 /*
  * Densidad compacta en desktop: se mantiene el tamaño del texto y se
- * reduce el espaciado (filas de tabla, cabeceras, tarjetas, sidebar y títulos).
+ * reduce el espaciado. Controles de 32px, filas de tabla de 41px,
+ * separaciones de 16px y secciones/modales con padding de 16px.
  */
 @media (min-width: 1024px) {
 
-    /* Tablas */
-    .fi-ta-text:not(.fi-inline) {
-        @apply py-2.5;
+    /* Layout: margen lateral del contenido y cabecera de página */
+    .fi-main {
+        @apply px-6;
     }
 
-    .fi-ta-table>tbody>tr>.fi-ta-selection-cell,
-    .fi-ta-table>tbody>tr>.fi-ta-actions-cell {
-        @apply py-2.5;
-    }
-
-    .fi-ta-header-cell {
-        @apply py-2.5;
-    }
-
-    /* Título de página y espaciado general */
     .fi-header-heading {
         @apply text-2xl;
     }
 
     .fi-page-header-main-ctn {
-        @apply gap-y-5 py-5;
+        @apply gap-y-6 py-5;
+    }
+
+    .fi-page-content {
+        @apply gap-y-6;
+    }
+
+    /* Separación entre componentes de un schema y entre etiqueta y campo */
+    .fi-sc.fi-sc-has-gap {
+        @apply gap-4;
+    }
+
+    /* Botones e inputs de 32px */
+    .fi-btn:not(.fi-size-xs, .fi-size-sm, .fi-size-lg, .fi-size-xl) {
+        @apply py-1.5;
+    }
+
+    .fi-input,
+    select.fi-select-input,
+    .fi-fo-textarea textarea,
+    .fi-fo-date-time-picker .fi-fo-date-time-picker-display-text-input {
+        @apply py-1;
+    }
+
+    .fi-select-input {
+        & div[x-ref='select'] {
+            @apply min-h-8;
+        }
+
+        & .fi-select-input-btn {
+            @apply min-h-8 py-1;
+        }
+
+        & .fi-select-input-ctn-multiple .fi-select-input-value-ctn {
+            @apply min-h-8 py-1;
+        }
+    }
+
+    /* Etiqueta más cerca del campo o valor */
+    .fi-fo-field,
+    .fi-in-entry {
+        @apply gap-y-1.5;
+    }
+
+    /* Editor enriquecido */
+    .fi-fo-rich-editor {
+        & .fi-fo-rich-editor-toolbar {
+            @apply gap-x-1.5;
+        }
+
+        & .fi-fo-rich-editor-content {
+            @apply px-4;
+        }
+    }
+
+    /* Secciones */
+    .fi-section:not(.fi-section-not-contained) {
+        &:not(.fi-divided)>.fi-section-content-ctn>.fi-section-content {
+            @apply p-4;
+        }
+
+        &.fi-divided>.fi-section-content-ctn>.fi-section-content>* {
+            @apply p-4;
+        }
+
+        &>.fi-section-content-ctn>.fi-section-footer {
+            @apply px-4 py-3;
+        }
+
+        &:not(.fi-aside)>.fi-section-header {
+            @apply px-4 py-3;
+        }
+    }
+
+    /* Modales */
+    .fi-modal>.fi-modal-window-ctn>.fi-modal-window {
+        & .fi-modal-header {
+            @apply px-4 pt-4;
+        }
+
+        & .fi-modal-content {
+            @apply py-4;
+        }
+
+        &:not(.fi-modal-window-has-icon) .fi-modal-content,
+        & .fi-modal-footer {
+            @apply px-4 !;
+        }
+
+        & .fi-modal-footer {
+            @apply pb-4;
+        }
+
+        & .fi-modal-close-btn {
+            @apply end-3 top-3;
+        }
+    }
+
+    /* Tabs */
+    .fi-tabs {
+        &.fi-contained {
+            @apply px-2 py-1.5;
+        }
+
+        &:not(.fi-contained) {
+            @apply p-1;
+        }
+    }
+
+    .fi-tabs-item {
+        @apply px-2.5;
+    }
+
+    .fi-sc-tabs .fi-sc-tabs-tab.fi-active {
+        @apply mt-4;
+    }
+
+    .fi-sc-tabs.fi-contained .fi-sc-tabs-tab.fi-active {
+        @apply mt-0 p-4;
+    }
+
+    /* Tablas */
+    .fi-ta-ctn .fi-ta-header {
+        @apply px-4 py-3;
+    }
+
+    .fi-ta-ctn .fi-ta-header-toolbar {
+        @apply px-4 py-2;
+
+        &>* {
+            @apply min-h-8;
+        }
+    }
+
+    .fi-ta-text:not(.fi-inline),
+    .fi-ta-icon:not(.fi-inline),
+    .fi-ta-color:not(.fi-inline),
+    .fi-ta-image:not(.fi-inline),
+    .fi-ta-checkbox:not(.fi-inline),
+    .fi-ta-toggle:not(.fi-inline) {
+        @apply py-2;
+    }
+
+    /* Filas de resumen (summarizers) */
+    .fi-ta-table .fi-ta-text-summary,
+    .fi-ta-table .fi-ta-values-summary,
+    .fi-ta-table .fi-ta-range-summary,
+    .fi-ta-table .fi-ta-icon-count-summary {
+        @apply py-2;
+    }
+
+    .fi-ta-table .fi-ta-cell.fi-ta-summary-header-cell {
+        @apply py-1.5;
+    }
+
+    /* Columnas con inputs de 32px: misma altura de fila */
+    .fi-ta-select:not(.fi-inline),
+    .fi-ta-text-input:not(.fi-inline) {
+        @apply py-1;
+    }
+
+    .fi-ta-header-cell {
+        @apply py-2;
+    }
+
+    .fi-ta-table>thead>tr>.fi-ta-cell.fi-ta-selection-cell,
+    .fi-ta-table>tbody>tr>.fi-ta-cell:has(.fi-ta-record-checkbox),
+    .fi-ta-table>tbody>tr>.fi-ta-cell:has(.fi-ta-actions) {
+        @apply py-2;
+    }
+
+    .fi-ta-table>thead>tr>.fi-ta-cell.fi-ta-selection-cell:first-child,
+    .fi-ta-table>tbody>tr>.fi-ta-cell:has(.fi-ta-record-checkbox):first-child {
+        @apply ps-4 pe-2;
+    }
+
+    .fi-ta-table>thead>tr>.fi-ta-header-cell:last-child,
+    .fi-ta-table>tbody>tr>.fi-ta-cell:has(.fi-ta-actions):last-child {
+        @apply pe-4;
+    }
+
+    /* Bordes de la tabla a 16px, alineados con la cabecera (Filament usa 24px) */
+    .fi-ta-table>thead>tr>.fi-ta-header-cell:first-child,
+    .fi-ta-table>tbody>tr>.fi-ta-cell.fi-ta-summary-row-heading-cell:first-child,
+    .fi-ta-table>tbody>tr>.fi-ta-cell.fi-ta-summary-header-cell:first-child,
+    .fi-ta-table>tbody>tr>.fi-ta-cell.fi-ta-group-selection-cell:first-child,
+    .fi-ta-table>tbody>tr>.fi-ta-cell:has(.fi-ta-reorder-handle):first-child,
+    .fi-ta-table>tbody>tr.fi-ta-group-header-row>.fi-ta-group-header-cell:first-child {
+        @apply ps-4;
+    }
+
+    .fi-ta-table>tbody>tr>.fi-ta-cell.fi-ta-summary-row-heading-cell:last-child,
+    .fi-ta-table>tbody>tr>.fi-ta-cell.fi-ta-group-selection-cell:last-child,
+    .fi-ta-table>tbody>tr>.fi-ta-cell:has(.fi-ta-reorder-handle):last-child,
+    .fi-ta-table>tbody>tr.fi-ta-group-header-row>.fi-ta-group-header-cell:last-child {
+        @apply pe-4;
+    }
+
+    /* Columnas de datos en el borde: 4px de celda + 12px de la columna = 16px */
+    .fi-ta-table>tbody>tr>.fi-ta-cell:not(.fi-ta-summary-row-heading-cell, .fi-ta-summary-header-cell, .fi-ta-group-selection-cell, .fi-ta-individual-search-cell, :has(.fi-ta-actions, .fi-ta-record-checkbox, .fi-ta-reorder-handle)):first-child {
+        @apply ps-1;
+    }
+
+    .fi-ta-table>tbody>tr>.fi-ta-cell:not(.fi-ta-summary-row-heading-cell, .fi-ta-group-selection-cell, :has(.fi-ta-actions, .fi-ta-record-checkbox, .fi-ta-reorder-handle)):last-child {
+        @apply pe-1;
+    }
+
+    /* Layout stack/grid de tablas */
+    .fi-ta-content-ctn {
+        & .fi-ta-content-header {
+            @apply px-4;
+
+            & .fi-ta-page-checkbox {
+                @apply my-2.5;
+            }
+
+            & .fi-ta-sorting-settings {
+                @apply py-2;
+            }
+        }
+
+        & .fi-ta-content.fi-ta-content-grid {
+            @apply px-4;
+        }
+
+        & .fi-ta-content:not(.fi-ta-content-grid) .fi-ta-record {
+            &:not(.fi-ta-record-with-content-prefix) {
+
+                & .fi-ta-record-content,
+                & .fi-ta-actions {
+                    @apply ps-4;
+                }
+            }
+
+            &:not(.fi-ta-record-with-content-suffix) {
+
+                & .fi-ta-record-content,
+                & .fi-ta-actions {
+                    @apply pe-4;
+                }
+            }
+        }
+    }
+
+    /* Barras y pie de la tabla */
+    .fi-ta-ctn {
+
+        & .fi-ta-selection-indicator,
+        & .fi-ta-filter-indicators,
+        & .fi-ta-reorder-indicator {
+            @apply px-4;
+        }
+
+        & .fi-pagination {
+            @apply px-4 py-2;
+        }
+
+        & .fi-ta-filters-above-content-ctn {
+            @apply px-4 py-3;
+        }
+
+        & .fi-ta-filters.fi-ta-filters-below-content {
+            @apply px-4 py-3;
+        }
+
+        & .fi-ta-filters-before-content-ctn .fi-ta-filters,
+        & .fi-ta-filters-after-content-ctn .fi-ta-filters {
+            @apply p-4;
+        }
+
+        & .fi-ta-filters {
+            @apply gap-y-3;
+        }
+    }
+
+    /* Paneles desplegables de la tabla: filtros, columnas y agrupación */
+    .fi-ta-ctn .fi-ta-header-toolbar {
+
+        & .fi-ta-filters-dropdown .fi-ta-filters,
+        & .fi-ta-col-manager-dropdown .fi-ta-col-manager {
+            @apply p-4;
+        }
+
+        & .fi-ta-grouping-settings .fi-dropdown .fi-ta-grouping-settings-fields {
+            @apply gap-y-4 p-4;
+        }
+    }
+
+    .fi-ta-col-manager {
+        @apply gap-3;
+
+        & .fi-ta-col-manager-items {
+            @apply -mt-3 gap-x-4;
+        }
+
+        & .fi-ta-col-manager-item {
+            @apply pt-3;
+        }
+    }
+
+    /* Ítems de dropdown (menús de acciones, filtros, usuario) */
+    .fi-dropdown-list-item {
+        @apply py-1.5;
+    }
+
+    .fi-dropdown-header {
+        @apply px-2 py-2;
+    }
+
+    /* Estados vacíos */
+    .fi-empty-state:not(.fi-compact),
+    .fi-ta-empty-state {
+        @apply px-4 py-8;
+    }
+
+    .fi-empty-state.fi-compact {
+        @apply py-4;
+    }
+
+    .fi-empty-state .fi-empty-state-icon-bg,
+    .fi-ta-empty-state .fi-ta-empty-state-icon-bg {
+        @apply mb-3;
+    }
+
+    .fi-empty-state:not(.fi-compact) .fi-empty-state-footer,
+    .fi-ta-empty-state .fi-ta-actions {
+        @apply mt-4;
+    }
+
+    .fi-empty-state.fi-compact .fi-empty-state-footer {
+        @apply mt-3;
     }
 
     /* Tarjetas de estadísticas */
@@ -42,7 +363,183 @@
         @apply p-4;
     }
 
+    /* Filtro del gráfico */
+    .fi-wi-chart .fi-wi-chart-filter.fi-dropdown .fi-wi-chart-filter-content {
+        @apply gap-y-3 p-4;
+    }
+
+    /* Repeater y Builder */
+    .fi-fo-repeater,
+    .fi-fo-builder {
+        @apply gap-y-3;
+    }
+
+    .fi-fo-repeater {
+        & .fi-fo-repeater-items {
+            @apply gap-3;
+        }
+
+        & .fi-fo-repeater-item-header {
+            @apply px-3 py-2;
+        }
+
+        & .fi-fo-repeater-item-content {
+            @apply p-3;
+        }
+    }
+
+    .fi-fo-simple-repeater {
+        @apply gap-y-3;
+
+        & .fi-fo-simple-repeater-items {
+            @apply gap-3;
+        }
+    }
+
+    .fi-fo-builder {
+        & .fi-fo-builder-items>*+* {
+            @apply mt-3;
+        }
+
+        & .fi-fo-builder-item-header {
+            @apply px-3 py-2;
+        }
+
+        & .fi-fo-builder-item-content:not(.fi-fo-builder-item-content-has-preview) {
+            @apply p-3;
+        }
+    }
+
+    /* Fieldset */
+    .fi-fieldset {
+        &:not(.fi-fieldset-not-contained) {
+            @apply p-4;
+        }
+
+        &.fi-fieldset-not-contained {
+            @apply pt-4;
+        }
+    }
+
+    /* Wizard */
+    .fi-sc-wizard {
+        & .fi-sc-wizard-header .fi-sc-wizard-header-step .fi-sc-wizard-header-step-btn {
+            @apply gap-x-3 px-4 py-2.5;
+        }
+
+        &:not(.fi-sc-wizard-header-hidden) .fi-sc-wizard-step.fi-active {
+            @apply mt-4;
+        }
+
+        &.fi-contained .fi-sc-wizard-step.fi-active {
+            @apply mt-0 p-4;
+        }
+
+        &.fi-contained .fi-sc-wizard-footer {
+            @apply px-4 pb-4;
+        }
+
+        &:not(.fi-contained) .fi-sc-wizard-footer {
+            @apply mt-4;
+        }
+    }
+
+    /* Opciones de CheckboxList, Radio y ToggleButtons */
+    .fi-fo-checkbox-list {
+        & .fi-fo-checkbox-list-search-input-wrp {
+            @apply mb-3;
+        }
+
+        & .fi-fo-checkbox-list-options {
+            @apply gap-2.5;
+
+            &.fi-grid-direction-col {
+                @apply -mt-2.5;
+
+                & .fi-fo-checkbox-list-option-ctn {
+                    @apply pt-2.5;
+                }
+            }
+        }
+    }
+
+    .fi-fo-radio {
+        @apply gap-2.5;
+
+        &:not(.fi-inline).fi-grid-direction-col {
+            @apply -mt-2.5;
+
+            &>.fi-fo-radio-label {
+                @apply pt-2.5;
+            }
+        }
+    }
+
+    .fi-fo-toggle-buttons:not(.fi-btn-group) {
+        @apply gap-2;
+
+        &:not(.fi-inline).fi-grid-direction-col {
+            @apply -mt-2;
+
+            & .fi-fo-toggle-buttons-btn-ctn {
+                @apply pt-2;
+            }
+        }
+    }
+
+    /* Infolist: RepeatableEntry */
+    .fi-in-repeatable {
+        @apply gap-3;
+
+        &.fi-contained>.fi-in-repeatable-item {
+            @apply p-3;
+        }
+    }
+
+    .fi-in-table-repeatable>table>tbody>tr {
+        @apply gap-4 p-4;
+    }
+
+    /* Notificaciones y callouts */
+    .fi-no-notification:not(.fi-inline),
+    .fi-callout {
+        @apply p-3;
+    }
+
+    .fi-no-notification .fi-no-notification-main,
+    .fi-callout .fi-callout-main {
+        @apply gap-2;
+    }
+
+    .fi-no-database.fi-modal .fi-modal-window-ctn>.fi-modal-window {
+        & .fi-modal-content .fi-no-notifications-loading-ctn {
+            @apply p-4;
+        }
+
+        & .fi-modal-footer {
+            @apply pt-4;
+        }
+    }
+
+    /* Topbar (paneles con navegación superior) */
+    .fi-topbar-nav-groups,
+    .fi-topbar-end {
+        @apply gap-x-3;
+    }
+
+    .fi-topbar-item-btn {
+        @apply px-2.5 py-1.5;
+    }
+
     /* Sidebar */
+    .fi-sidebar-header {
+        @apply h-14;
+    }
+
+    .fi-sidebar .fi-global-search-ctn {
+        @apply mt-1;
+    }
+
     .fi-sidebar-nav {
         @apply py-5;
     }
@@ -58,23 +555,43 @@
 }
 
 /*
- * Sidebar con paleta propia por modo.
- * Mismo azul GesNova con texto blanco en modo claro y oscuro.
+ * Sidebar con paleta propia por modo, tomada de gesnovasalud.com:
+ * - Claro: verde azulado (#10AAA2) con texto y marca en azul profundo (#002B4F),
+ *   contraste 5.0:1 (cumple WCAG AA).
+ * - Oscuro: azul profundo (#002B4F) con texto blanco y la marca en verde azulado.
  * Cada proyecto puede sobrescribir estas variables en su propio tema.
  */
 :root {
-    --gesnova-sidebar-bg: #004886;
+    --gesnova-sidebar-bg: #10AAA2;
+    --gesnova-sidebar-fg: #002B4F;
+    --gesnova-sidebar-fg-muted: #002B4F;
+    --gesnova-sidebar-hover: rgb(255 255 255 / 0.12);
+    --gesnova-sidebar-active-bg: rgb(255 255 255 / 0.25);
+    --gesnova-sidebar-active-fg: #002B4F;
+    --gesnova-sidebar-border: rgb(0 43 79 / 0.15);
+    --gesnova-brand-fg: #002B4F;
+    --gesnova-sidebar-width: 18rem;
+}
+
+/* Modo oscuro: colores invertidos, azul profundo con texto blanco y marca verde azulado */
+.dark {
+    --gesnova-sidebar-bg: #002B4F;
     --gesnova-sidebar-fg: rgb(255 255 255 / 0.9);
     --gesnova-sidebar-fg-muted: rgb(255 255 255 / 0.6);
     --gesnova-sidebar-hover: rgb(255 255 255 / 0.08);
     --gesnova-sidebar-active-bg: rgb(255 255 255 / 0.14);
     --gesnova-sidebar-active-fg: #fff;
     --gesnova-sidebar-border: rgb(255 255 255 / 0.12);
+    --gesnova-brand-fg: #10AAA2;
 }
 
-/* Modo oscuro: azul más profundo para que el menú no destaque tanto */
-.dark {
-    --gesnova-sidebar-bg: #002441;
+/*
+ * Ancho del sidebar: 5% menor que el de Filament (20rem).
+ * Filament define --sidebar-width en :root desde el panel; html.fi tiene
+ * más especificidad, así que el tema manda sobre ->sidebarWidth().
+ */
+html.fi {
+    --sidebar-width: var(--gesnova-sidebar-width);
 }
 
 .fi-sidebar {
@@ -82,13 +599,14 @@
     color: var(--gesnova-sidebar-fg);
 }
 
+/* Nombre de la marca: color por modo, definido en --gesnova-brand-fg */
+.fi-sidebar .fi-logo {
+    color: var(--gesnova-brand-fg);
+}
+
 .fi-sidebar-header,
 .fi-sidebar-footer {
     border-color: var(--gesnova-sidebar-border);
-}
-
-.fi-sidebar-header {
-    border-bottom: 1px solid var(--gesnova-sidebar-border);
 }
 
 .fi-sidebar-item-label,
@@ -109,8 +627,8 @@
 }
 
 /* Botón de notificaciones en el sidebar (paneles sin topbar) */
-.fi-sidebar-database-notifications-btn > .fi-sidebar-database-notifications-btn-label,
-.fi-sidebar-database-notifications-btn > .fi-icon {
+.fi-sidebar-database-notifications-btn>.fi-sidebar-database-notifications-btn-label,
+.fi-sidebar-database-notifications-btn>.fi-icon {
     color: var(--gesnova-sidebar-fg);
 }
 
@@ -128,8 +646,8 @@
     color: var(--gesnova-sidebar-active-fg);
 }
 
-/* Usuario logueado: siempre blanco en ambos modos */
+/* Usuario logueado: mismo color que el texto del menú */
 .fi-sidebar .fi-user-menu-trigger .fi-user-menu-trigger-text,
 .fi-sidebar .fi-user-menu-trigger .fi-icon {
-    color: #fff;
+    color: var(--gesnova-sidebar-fg);
 }
