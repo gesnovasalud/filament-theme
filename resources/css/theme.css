@@ -8,6 +8,9 @@
  *   @import '../../../../vendor/gesnovasalud/filament-theme/resources/css/theme.css';
  */
 
+/* Vistas del paquete (widgets): Tailwind debe generar sus clases. */
+@source '../views/**/*';
+
 /*
  * Densidad compacta en desktop: se mantiene el tamaño del texto y se
  * reduce el espaciado. Controles de 32px, filas de tabla de 41px,
