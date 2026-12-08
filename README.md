@@ -1,6 +1,6 @@
 # GesNova Salud – Filament theme
 
-Tema para paneles de Filament 5: sidebar azul GesNova (claro y oscuro) y densidad compacta en desktop.
+Tema para paneles de Filament 5: sidebar verde azulado (claro) y azul profundo (oscuro) GesNova y densidad compacta en desktop.
 
 El paquete entrega **CSS fuente de Tailwind**, no CSS compilado. Cada proyecto lo importa en su propio tema de Filament y lo compila con su Vite, así sus propias clases de Tailwind siguen funcionando.
 
@@ -30,12 +30,13 @@ El color del sidebar sale de variables CSS que puedes sobrescribir en el tema de
 
 ```css
 :root {
-    --gesnova-sidebar-bg: #004886;
+    --gesnova-sidebar-bg: #10AAA2;
+    --gesnova-sidebar-fg: #002B4F;
 }
 
 .dark {
-    --gesnova-sidebar-bg: #002441;
+    --gesnova-sidebar-bg: #002B4F;
 }
 ```
 
-Variables disponibles: `--gesnova-sidebar-bg`, `--gesnova-sidebar-fg`, `--gesnova-sidebar-fg-muted`, `--gesnova-sidebar-hover`, `--gesnova-sidebar-active-bg`, `--gesnova-sidebar-active-fg`, `--gesnova-sidebar-border`.
+Variables disponibles: `--gesnova-sidebar-bg`, `--gesnova-sidebar-fg`, `--gesnova-sidebar-fg-muted`, `--gesnova-sidebar-hover`, `--gesnova-sidebar-active-bg`, `--gesnova-sidebar-active-fg`, `--gesnova-sidebar-border`, `--gesnova-brand-fg` (color del nombre de la marca), `--gesnova-sidebar-width` (ancho del sidebar, 19rem por defecto).
