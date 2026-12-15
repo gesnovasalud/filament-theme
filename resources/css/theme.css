@@ -563,9 +563,11 @@
  *   contraste 5.0:1 (cumple WCAG AA).
  * - Oscuro: azul profundo (#002B4F) con texto blanco y la marca en verde azulado.
  * Cada proyecto puede sobrescribir estas variables en su propio tema.
+ * - El color de fondo del sidebar en modo claro se ha cambiado a un verde más claro (#d5f5f4).
+ * - en un futuro podría volver a 10AAA2 que son los colores originales del tema basados en el logo.
  */
 :root {
-    --gesnova-sidebar-bg: #10AAA2;
+    --gesnova-sidebar-bg: #d5f5f4;
     --gesnova-sidebar-fg: #002B4F;
     --gesnova-sidebar-fg-muted: #002B4F;
     --gesnova-sidebar-hover: rgb(255 255 255 / 0.12);
