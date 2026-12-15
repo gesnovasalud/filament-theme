@@ -35,6 +35,11 @@
         @apply gap-y-6;
     }
 
+    /* Sub-navegación de página: misma separación con el contenido que el margen lateral (.fi-main) */
+    .fi-page.fi-page-has-sub-navigation .fi-page-main {
+        @apply gap-6;
+    }
+
     /* Separación entre componentes de un schema y entre etiqueta y campo */
     .fi-sc.fi-sc-has-gap {
         @apply gap-4;
