@@ -614,19 +614,19 @@ html.fi {
     border-color: var(--gesnova-sidebar-border);
 }
 
-.fi-sidebar-item-label,
-.fi-sidebar-item-btn .fi-icon,
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-btn .fi-icon,
 .fi-sidebar .fi-user-menu-trigger {
     color: var(--gesnova-sidebar-fg);
 }
 
-.fi-sidebar-group-label,
-.fi-sidebar-group-btn .fi-icon {
+.fi-sidebar .fi-sidebar-group-label,
+.fi-sidebar .fi-sidebar-group-btn .fi-icon {
     color: var(--gesnova-sidebar-fg-muted);
 }
 
-.fi-sidebar-item-btn:hover,
-.fi-sidebar-group-btn:hover,
+.fi-sidebar .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-group-btn:hover,
 .fi-sidebar .fi-user-menu-trigger:hover {
     background-color: var(--gesnova-sidebar-hover);
 }
@@ -642,12 +642,12 @@ html.fi {
     background-color: var(--gesnova-sidebar-hover);
 }
 
-.fi-sidebar-item.fi-active>.fi-sidebar-item-btn {
+.fi-sidebar .fi-sidebar-item.fi-active>.fi-sidebar-item-btn {
     background-color: var(--gesnova-sidebar-active-bg);
 }
 
-.fi-sidebar-item.fi-active>.fi-sidebar-item-btn .fi-sidebar-item-label,
-.fi-sidebar-item.fi-active>.fi-sidebar-item-btn .fi-icon {
+.fi-sidebar .fi-sidebar-item.fi-active>.fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-active>.fi-sidebar-item-btn .fi-icon {
     color: var(--gesnova-sidebar-active-fg);
 }
 
